@@ -1,6 +1,6 @@
 const { MongoClient } = require('mongodb');
-// var data = require("./data.js").data;
-// console.log(data)
+var data = require("./data.js").data;
+console.log(data)
 
 const url = 'mongodb://localhost:27017';
 const client = new MongoClient(url);
@@ -16,11 +16,7 @@ async function main() {
     const collection = db.collection('books');
 
     // Вставка документов
-    const insertResult = await collection.insertMany([
-      { a: 1 }, 
-      { a: 2 }, 
-      { a: 3 }
-    ]);
+    const insertResult = await collection.insertMany(data);
     console.log('Inserted documents =>', insertResult);
 
     // Чтение для проверки
