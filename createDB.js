@@ -26,8 +26,7 @@ async function main() {
     return 'done.';
   } catch (error) {
     console.error('Error:', error);
-    throw error;
-  }
+    throw error; }
 }
 
 // Запуск с правильной обработкой
