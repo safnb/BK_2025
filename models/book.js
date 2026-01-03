@@ -1,30 +1,24 @@
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
-// Схема книги
+// Схема книги (соответствует твоей БД)
 const bookSchema = new Schema({
   title: {
     type: String,
-    required: true,        // название обязательно
-    trim: true
+    required: true
   },
-  author: {
+  nick: {        // ← добавил nick
     type: String,
     required: true,
-    trim: true
+    unique: true
   },
-  isbn: {
-    type: String,
-    required: true,
-    unique: true,          // ISBN должен быть уникальным
-    trim: true
-  },
-  description: {
+  desc: {        // ← desc, а не description
     type: String
   },
-  cover: {
-    type: String           // можно хранить URL обложки
+  avatar: {      // ← avatar, а не cover
+    type: String
   }
+  // Убрал author и isbn - их нет в БД
 });
 
 // Экспортируем модель
