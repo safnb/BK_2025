@@ -3,9 +3,10 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
-var mongoose = require('mongoose')
-mongoose.connect('mongodb://localhost/book2025')
-var session = require("express-session")
+var mongoose = require('mongoose');
+mongoose.connect('mongodb://localhost/book2025');
+var session = require("express-session");
+var MongoStore = require('connect-mongo')(session);
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -30,7 +31,11 @@ app.use(session({
     secure: false
   },
   resave: true,
-  saveUninitialized: true
+  saveUninitialized: true,
+ store: new MongoStore({
+  url: 'mongodb://localhost/book2025',  // ← прямое указание базы
+  collection: 'sessions'
+})
 }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
