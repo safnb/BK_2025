@@ -9,6 +9,14 @@ router.get('/', function(req, res, next) {
   res.render('index', { title: 'Express',  counter:req.session.counter });
 });
 
+/* GET login/registration page. */
+router.get('/logreg', function(req, res, next) {
+  console.log('✅ МАРШРУТ /logreg ВЫЗВАН!');
+  res.render('logreg', { title: 'Вход' });
+});
+
+
+
 // router.get('/alximik', function(req, res, next) {
 //     res.render('book', {
 //         title: "Алхимик",
