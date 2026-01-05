@@ -5,7 +5,8 @@ var router = express.Router();
 router.get('/', function(req, res, next) {
   req.session.greeting = "Hi!!!";
 //   res.cookie('greeting', 'Hi!!!');
-  res.render('index', { title: 'Express' });
+  req.session.counter = (req.session.counter || 0) + 1;
+  res.render('index', { title: 'Express',  counter:req.session.counter });
 });
 
 // router.get('/alximik', function(req, res, next) {
