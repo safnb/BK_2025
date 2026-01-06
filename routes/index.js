@@ -15,6 +15,13 @@ router.get('/logreg', function(req, res, next) {
   res.render('logreg', { title: 'Вход' });
 });
 
+/* POST login/registration page. */
+router.post('/logreg', function(req, res, next) {
+    
+
+
+});
+
 
 
 // router.get('/alximik', function(req, res, next) {
