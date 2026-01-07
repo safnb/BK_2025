@@ -1,27 +1,22 @@
 var express = require('express');
 var router = express.Router();
+var User = require('../models/user');
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
   req.session.greeting = "Hi!!!";
 //   res.cookie('greeting', 'Hi!!!');
   req.session.counter = (req.session.counter || 0) + 1;
-  res.render('index', { title: 'Express',  counter:req.session.counter });
+  let user = null;
+  if (req.session.user_id) {
+    // ВАЖНО: добавляем username в объект user!
+    user = { 
+      _id: req.session.user_id,
+      username: req.session.username || 'Без имени'  // ← ЭТА СТРОЧКА ОБЯЗАТЕЛЬНА!
+    };
+  }
+  res.render('index', { title: 'Express',  counter:req.session.counter,  user: user });
 });
-
-/* GET login/registration page. */
-router.get('/logreg', function(req, res, next) {
-  console.log('✅ МАРШРУТ /logreg ВЫЗВАН!');
-  res.render('logreg', { title: 'Вход' });
-});
-
-/* POST login/registration page. */
-router.post('/logreg', function(req, res, next) {
-    
-
-
-});
-
 
 
 // router.get('/alximik', function(req, res, next) {

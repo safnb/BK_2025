@@ -40,10 +40,23 @@ app.use(session({
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.get('/test-simple', function(req, res) {
+  console.log('✅ Тестовый маршрут /test-simple работает');
+  res.send(`
+    <h1>Express работает!</h1>
+    <p>Session ID: ${req.session.id}</p>
+    <p>Counter: ${req.session.counter || 0}</p>
+    <a href="/">Попробовать главную</a>
+  `);
+});
+
 app.use(function(req, res, next) {
   req.session.counter = req.session.counter + 1 || 1;
   next();
 });
+
+app.use(require("./middleware/createMenu.js"));
+app.use(require("./middleware/createUser.js"));
 
 app.use('/books', indexBooks);
 app.use('/users', usersRouter);
