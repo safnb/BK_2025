@@ -35,6 +35,11 @@
                                            value="Войти"/></div>
         </div>
     </div>
+    <div class="mt-4">
+     <% if(error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
 </form>
 
     </div>

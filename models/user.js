@@ -35,6 +35,12 @@ userSchema.methods.encryptPassword = function(password){
     return crypto.createHmac('sha1', this.salt).update(password).digest('hex')
 }
 
+userSchema.methods.checkPassword = function(password){
+   return this.encryptPassword(password) === this.hashedPassword
+}
 
+userSchema.methods.checkPassword = function(password) {
+  return this.encryptPassword(password) === this.hashedPassword;
+};
 
 module.exports = mongoose.model("User", userSchema);
