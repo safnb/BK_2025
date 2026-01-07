@@ -18,6 +18,14 @@ router.get('/', function(req, res, next) {
   res.render('index', { title: 'Express',  counter:req.session.counter,  user: user });
 });
 
+/* POST logout. */
+router.post('/logout', function(req, res, next) {
+    console.log('👋 POST Выход пользователя:', req.session.username);
+    req.session.destroy();
+    res.locals.user = null;
+    res.redirect('/');
+});
+
 
 // router.get('/alximik', function(req, res, next) {
 //     res.render('book', {
